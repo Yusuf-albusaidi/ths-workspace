@@ -562,12 +562,15 @@ background-image:linear-gradient(90deg,transparent calc(33.300% - 5px),var(--cre
 .find span{flex:1}.find svg{color:var(--acc);flex:none}
 .find:hover{border-bottom-color:var(--deep)}
 /* light and monitor */
-.stage{position:relative;justify-self:end;width:100%;max-width:470px;padding-top:112px;margin-top:-44px;--bt:.83s}
+.stage{position:relative;justify-self:end;width:100%;max-width:470px;padding-top:112px;margin-top:-44px;--bt:.83s;--lt:#fff4c4;--lbf:#fffdf0;--lbs:#ffe08a}
+.stage::before{content:"";position:absolute;z-index:0;left:50%;top:-10px;width:min(780px,165%);height:520px;transform:translateX(-50%);background-color:var(--lt);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);opacity:.8;transition:background-color .5s,opacity .5s;pointer-events:none}
+:root[data-skin=teal] .stage::before,:root[data-skin=night] .stage::before{opacity:.32}
+.stage.alert::before{background-color:#ff7b74}.stage.off::before{opacity:0!important}
 .lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:270px;z-index:0}
 .lamp svg{overflow:visible;filter:none}.lamp .lj{fill:var(--o1)}.lamp .cone{pointer-events:none}
-.lamp .c1{stop-color:#fff;stop-opacity:.85}.lamp .c2{stop-color:#fff;stop-opacity:0}
+.lamp .c1{stop-color:var(--lt);stop-opacity:.95;transition:stop-color .5s}.lamp .c2{stop-color:var(--lt);stop-opacity:0}
 :root[data-skin=teal] .lamp .c1,:root[data-skin=night] .lamp .c1{stop-opacity:.38}
-.lamp .bulbs ellipse{fill:#fffdf0;stroke:#ffe9a3;stroke-width:1.5;filter:drop-shadow(0 0 5px #fff3bd);transition:fill .4s}
+.lamp .bulbs ellipse{fill:var(--lbf);stroke:var(--lbs);stroke-width:2.5;filter:drop-shadow(0 0 5px var(--lt));transition:fill .4s,stroke .4s}
 .stage.flick .bulbs ellipse{animation:flk .5s}
 .stage.alert .c1{stop-color:#ff7b74;stop-opacity:.7}.stage.alert .bulbs ellipse{fill:#ffd0cb;stroke:#f0646c}
 .stage.off .bulbs ellipse{fill:#7f8f97;stroke:#6d7c84;filter:none}
@@ -591,7 +594,7 @@ background-image:linear-gradient(90deg,transparent calc(33.300% - 5px),var(--cre
 /* light off: the room goes dark, the monitor stays lit */
 .table::after{content:"";position:absolute;inset:0;background:#03110a;opacity:0;pointer-events:none;transition:opacity .5s}
 .table.dark::after{opacity:.55}
-.table .wrap{position:relative;z-index:1}
+.table .wrap{position:relative;z-index:1}.towels{position:relative;z-index:1}.drape{overflow:clip}
 .table .towel{transition:filter .5s}.table.dark .towel{filter:brightness(.7)}.table.dark h1{color:#fff}
 .towels{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .towel{background:var(--tw);padding:18px 34px 24px;position:relative;box-shadow:1px 3px 0 color-mix(in srgb,var(--deep) 14%,transparent)}
@@ -1025,6 +1028,8 @@ function sugList(){const out=[];
  out.push({k:'Need a colleague’s ID?',t:'Staff ID directory',d:'Tap a name to copy the number',h:'#directory',i:'id'});
  out.push({k:'Planning time off',t:'Annual leave planner',d:'Opens in a new tab',u:APPS[0].u,i:'cal'});
  return out}
+/* theatre light colours: beam, bulb, bulb edge. No red here: red is kept for the MH alert */
+const LCOL=[['#fff4c4','#fffdf0','#ffe08a'],['#7cc8ff','#e3f4ff','#5bb4f5'],['#b79bff','#f0e9ff','#9c7bf5'],['#ff9fd0','#ffeaf5','#f57fbd'],['#5fe0d0','#e0fffa','#35c9b8'],['#ffb56b','#fff0dd','#f79a3e'],['#9be45f','#f0ffe2','#7fce3d']];
 let monT=null,monV=null;
 function initMon(){const m=document.getElementById('mon');if(!m)return;clearInterval(monT);clearInterval(monV);
  const S=sugList(),dots=document.getElementById('mdots'),a=document.getElementById('msug');let i=0,cur=null;
@@ -1037,7 +1042,7 @@ function initMon(){const m=document.getElementById('mon');if(!m)return;clearInte
  a.onclick=e=>{if(cur.u)return;if(cur.o!=null)openIdx=cur.o;if(cur.q)pendQ=cur.q};
  dots.onclick=e=>{const b=e.target.closest('button');if(!b)return;show([...dots.children].indexOf(b));restart()};
  const restart=()=>{clearInterval(monT);monT=setInterval(()=>{if(document.getElementById('mon'))show(i+1);else clearInterval(monT)},7000)};
- document.getElementById('mscr').onclick=()=>{m.classList.remove('beep');void m.offsetWidth;m.classList.add('beep');show(i+1);restart()};
+ let lc=0;document.getElementById('mscr').onclick=()=>{lc=(lc+1)%LCOL.length;['--lt','--lbf','--lbs'].forEach((v,n)=>st.style.setProperty(v,LCOL[lc][n]));m.classList.remove('beep');void m.offsetWidth;m.classList.add('beep');show(i+1);restart()};
  document.getElementById('lamp').onclick=()=>{st.classList.toggle('off');document.querySelector('.table').classList.toggle('dark',st.classList.contains('off'));toast(st.classList.contains('off')?'Theatre light off':'Theatre light on')};
  m.onmouseenter=()=>clearInterval(monT);m.onmouseleave=restart;
  let hr=72,spo=99,sys=118,dia=74,tp=36.6;const r=(v,a,b,s)=>Math.min(b,Math.max(a,v+(Math.random()*2-1)*s));
