@@ -498,10 +498,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </div>
 <div class="toast" id="toast"></div>
 
-<footer><div class="wrap">
-  <div><b>SQUH / THS E-Workspace</b> · Operating Theatres</div>
-  <div>Created by <b>Yousuf Al Busaidi — 11764</b></div>
-</div></footer>
+<footer><p class="by">Created by <b>Yousuf Al Busaidi - 11764</b></p></footer>
 
 <style>
 /* ---------- tokens ---------- */
@@ -911,6 +908,11 @@ footer{border:0}
 .sps{gap:12px 6px}.sps a,.sps a:hover{background:none;align-content:start;padding:2px 0;min-height:0;gap:7px;font-size:13px}
 .sps svg.ti{width:52px;height:52px;filter:drop-shadow(0 5px 8px color-mix(in srgb,var(--deep) 15%,transparent));transition:transform .18s}.sps a:hover svg{transform:translateY(-3px)}
 .tabs svg.ti{width:28px;height:28px}
+footer{margin-top:36px;padding:0 16px 26px;text-align:center}.home-on footer{margin-top:0}
+#mbt svg{width:28px;height:28px}
+.by{display:inline-block;margin:0;padding:10px 22px;border-radius:99px;background:var(--card);box-shadow:var(--sha);color:var(--mute);font-size:14.5px}.by b{color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:979px){.tabs{grid-template-columns:1fr 1fr 60px 1.1fr 1fr 1fr;padding:0 5px}.tabs a,.tabs button{font-size:12px;white-space:nowrap}.tabs .find2{width:54px;height:54px;min-height:0}}
+@media(max-width:379px){.t3 .tl b{font-size:14.5px}.t3 .tl{padding:14px 10px}.tabs{padding:0 2px;left:8px;right:8px}.tabs a,.tabs button{font-size:11px}}
 </style>
 <script>
 {
@@ -1132,7 +1134,7 @@ const nav=document.getElementById('nav'),tabs=document.getElementById('tabs');
 nav.innerHTML=NAV.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i,30)}${n}</a>`).join('');
 document.querySelector('.logo').innerHTML='<i>'+ic('pack',36)+'</i>SQUH THS';
 const tb=([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i,26)}${n}</a>`;
-tabs.innerHTML=tb(NAV[0])+tb(['pref','Cards','card'])+`<button type="button" class="find2" aria-label="Search">${ic('list',30)}</button>`+tb(NAV[2])+`<button type="button" id="mbt" aria-expanded="false">${ic('menu',26)}More</button>`;
+tabs.innerHTML=tb(NAV[0])+tb(['pref','Cards','card'])+`<button type="button" class="find2" aria-label="Search">${ic('list',30)}</button>`+tb(NAV[2])+tb(['directory','Staff IDs','id'])+`<button type="button" id="mbt" aria-expanded="false">${ic('menu',26)}More</button>`;
 
 /* ---------- shared view parts ---------- */
 const top=document.getElementById('top'),main=document.getElementById('main');
@@ -1214,8 +1216,8 @@ const ob=([n,i,h,u])=>`<a class="ob obj" ${u?A(u):`href="${h}"`}>${ic(i,84)}<spa
 const SHN={dental:'Dental',general:'General',neuro:'Neuro',obs:'OBS / GYNE',ophtha:'Eye',ortho:'Ortho',paed:'Paediatric'};
 const HOME=[
  [['Checklists','clip','#checklists','',nChk+' forms to print'],['EBL calculator','drop','#ebl','','Blood loss from sponges'],['Heparin','syr','#heparin','','Heparinised saline'],['MH protocol','fire','#tool-mh','','Dantrolene dose, crisis timer and team roles','mh'],['IV dilution','flask','#tool-ivdil','','Dilute and give each drug']],
- [['Guides','cap','#cne','','CNE and drug guides'],['Instruments','inst','#instruments','',FLIP.length+' flip cards'],['Book','book','',TOOLS[7].u,'Theatre reference book']],
- [['Staff IDs','id','#directory','',nStaff+' people'],['Leave','cal','',APPS[0].u,'Annual leave planner'],['Lockers','lock','',APPS[1].u,'Locker tracker']]];
+ [['Guides','cap','#cne','','CNE and drugs'],['Instruments','inst','#instruments','',FLIP.length+' flip cards'],['Book','book','',TOOLS[7].u,'Theatre reference']],
+ [['Staff IDs','id','#directory','',nStaff+' people'],['Leave Planner','cal','',APPS[0].u,'Plan annual leave'],['Lockers','lock','',APPS[1].u,'Locker tracker']]];
 const V={
  home(){top.innerHTML='';
   const tl=([n,i,h,u,d,c])=>`<a class="tl${c?' '+c:''}" ${u?A(u):`href="${h}"`}>${ic(i,62)}<span><b>${n}</b><small>${d}</small></span></a>`;
@@ -1599,7 +1601,7 @@ document.addEventListener('click',()=>skT(false));document.addEventListener('key
 /* Find card: open the cards page with the search box ready to type in */
 main.addEventListener('click',e=>{if(!e.target.closest('#fcard')||e.metaKey||e.ctrlKey)return;e.preventDefault();history.pushState(null,'','#pref');render();const f=document.getElementById('f');if(f)f.focus()});
 /* ---------- more sheet ---------- */
-const more=document.createElement('div');more.className='more';more.hidden=true;more.innerHTML='<div><div class="objs">'+[['Tools','tool','#tools'],['CNE and guides','cap','#cne'],['Instruments','inst','#instruments'],['Staff IDs','id','#directory'],['EBL calculator','drop','#ebl'],['Heparin calculator','syr','#heparin'],['MH protocol','fire','#tool-mh'],['Leave planner','cal','',APPS[0].u],['Locker tracker','lock','',APPS[1].u]].map(ob).join('')+'</div></div>';document.body.appendChild(more);
+const more=document.createElement('div');more.className='more';more.hidden=true;more.innerHTML='<div><div class="objs">'+[['Tools','tool','#tools'],['CNE and guides','cap','#cne'],['Instruments','inst','#instruments'],['Reference book','book','',TOOLS[7].u],['EBL calculator','drop','#ebl'],['Heparin calculator','syr','#heparin'],['MH protocol','fire','#tool-mh'],['Leave planner','cal','',APPS[0].u],['Locker tracker','lock','',APPS[1].u]].map(ob).join('')+'</div></div>';document.body.appendChild(more);
 const mbt=document.getElementById('mbt'),moT=o=>{more.hidden=!o;mbt.setAttribute('aria-expanded',o)};
 mbt.onclick=()=>moT(more.hidden);more.onclick=e=>{if(e.target===more||e.target.closest('a'))moT(false)};
 window.addEventListener('hashchange',()=>moT(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')moT(false)});
