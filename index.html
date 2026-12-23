@@ -912,19 +912,17 @@ footer{margin-top:36px;padding:0 16px 26px;text-align:center}.home-on footer{mar
 .by{display:inline-block;margin:0;padding:10px 22px;border-radius:99px;background:var(--card);box-shadow:var(--sha);color:var(--mute);font-size:14.5px}.by b{color:var(--ink);font-weight:700;white-space:nowrap}
 @media(max-width:979px){.tabs{grid-template-columns:1fr 1fr 60px 1.1fr 1fr 1fr;padding:0 5px}.tabs a,.tabs button{font-size:12px;white-space:nowrap}.tabs .find2{width:54px;height:54px;min-height:0}}
 @media(max-width:379px){.t3 .tl b{font-size:14.5px}.t3 .tl{padding:14px 10px}.tabs{padding:0 2px;left:8px;right:8px}.tabs a,.tabs button{font-size:11px}}
-/* quick bar: two buttons, search exactly in the middle, two buttons */
+/* quick bar: six equal buttons, search last */
 @media(max-width:979px){
-.tabs{grid-template-columns:repeat(2,minmax(0,1fr)) 76px repeat(2,minmax(0,1fr));padding:0 8px;left:14px;right:14px;inset-inline:14px}
-.tabs a{min-height:68px;font-size:12.5px;gap:5px;padding:9px 0 8px}
-.tabs svg.ti{width:30px;height:30px}
-.tabs .find2{width:58px;height:58px;justify-self:center;align-self:center}
-#mbt{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 13px;margin-left:8px;border:0;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:var(--sha);font-weight:600;font-size:15px;cursor:pointer}
-#mbt svg{width:20px;height:20px;flex:none}
+.tabs{grid-template-columns:1fr 1fr 1.12fr 1.05fr 1fr 1fr;padding:0 8px;left:12px;right:12px;inset-inline:12px}
+.tabs a,.tabs button,.tabs .find2{order:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:auto;height:auto;min-height:68px;margin:0;padding:9px 0 8px;border:0;border-radius:var(--rm);background:none;box-shadow:none;color:var(--mute);font-size:12px;font-weight:600;line-height:1.1;justify-self:stretch;align-self:center;white-space:nowrap}
+:root[data-skin=night] .tabs .find2{background:none;color:var(--mute)}
+.tabs a.on,.tabs button[aria-expanded=true]{color:var(--ink);font-weight:700}
+.tabs svg.ti,.tabs .find2 svg{width:30px;height:30px}
 }
-@media(max-width:350px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr)) 58px repeat(2,minmax(0,1fr));padding:0 6px;left:8px;right:8px;inset-inline:8px}.tabs a{font-size:11px}.tabs .find2{width:52px;height:52px}.thead h1{font-size:33px}#mbt{font-size:0;padding:0 14px;gap:0}}
-@media(min-width:600px) and (max-width:979px){.tabs{inset-inline:0;left:50%;right:auto;width:480px;transform:translateX(-50%)}}
-@media(min-width:980px){#mbt{display:none}}
-body.emb #mbt{display:none}
+@media(max-width:374px){.tabs{padding:0 4px;left:8px;right:8px;inset-inline:8px}.tabs a,.tabs button,.tabs .find2{font-size:11px}}
+@media(max-width:350px){.tabs a,.tabs button,.tabs .find2{font-size:10px}.thead h1{font-size:33px}}
+@media(min-width:600px) and (max-width:979px){.tabs{inset-inline:0;left:50%;right:auto;width:520px;transform:translateX(-50%)}}
 </style>
 <script>
 {
@@ -1117,6 +1115,7 @@ const HU={T:['var(--g1)','var(--g2)'],C:['#5fe0d3','#0e9aa7'],B:['#7cc4ff','#2f6
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+Object.entries(HU).map(([k,[a,b]])=>`<linearGradient id="b${k}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" style="stop-color:${a}"/><stop offset="1" style="stop-color:${b}"/></linearGradient><linearGradient id="f${k}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" style="stop-color:${a};stop-opacity:.62"/><stop offset="1" style="stop-color:${b};stop-opacity:.86"/></linearGradient>`).join('')+'<linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.500"/></filter>'+Object.entries(G).map(([k,g])=>`<clipPath id="c-${k}">${g[3]}</clipPath>`).join('')+'</defs></svg>');
 /* two looks: big home and heading icons are free glass drawings, everything else is an app-style tile */
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="glo" cx=".5" cy="1.050" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".12"/><stop offset=".65" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs></svg>');
+G.more=['P','V','','<rect x="6" y="6" width="23" height="23" rx="7"/><rect x="35" y="6" width="23" height="23" rx="7"/><rect x="6" y="35" width="23" height="23" rx="7"/><rect x="35" y="35" width="23" height="23" rx="7"/>',''];
 G.find=['T','T','','','<g stroke="#fff"><circle cx="28" cy="28" r="17" stroke-width="7"/><path stroke-width="8" d="m42 42 13 13"/></g>'];
 const BIG=new Set([46,62,72,150]);
 const tileIc=(g,s)=>`<svg class="duo ti" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="19" fill="url(#b${g[1]})"/><rect x="1" y="1" width="62" height="62" rx="19" fill="url(#glo)"/><rect x="1" y="1" width="62" height="44" rx="19" fill="url(#shn)"/><g transform="translate(10.200 10.200) scale(.68)"><g fill="#fff" fill-opacity=".5">${g[2]}</g><g fill="#fff" fill-opacity=".97">${g[3]}</g><g class="mk2" style="--m:${HU[g[1]][1]}">${g[4]}</g></g><rect x="2" y="2" width="60" height="60" rx="18" fill="none" stroke="url(#rim)" stroke-width="1.400"/></svg>`;
@@ -1146,7 +1145,7 @@ const nav=document.getElementById('nav'),tabs=document.getElementById('tabs');
 nav.innerHTML=NAV.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i,30)}${n}</a>`).join('');
 document.querySelector('.logo').innerHTML='<i>'+ic('pack',36)+'</i>SQUH THS';
 const tb=([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i,26)}${n}</a>`;
-tabs.innerHTML=tb(NAV[0])+tb(['pref','Cards','card'])+`<button type="button" class="find2" aria-label="Search">${ic('list',30)}</button>`+tb(NAV[2])+tb(['directory','Staff IDs','id'])+`<button type="button" id="mbt" aria-expanded="false">${ic('menu',26)}More</button>`;
+tabs.innerHTML=tb(NAV[0])+tb(['pref','Cards','card'])+tb(NAV[2])+tb(['directory','Staff IDs','id'])+`<button type="button" id="mbt" aria-expanded="false">${ic('more',30)}More</button><button type="button" class="find2">${ic('find',30)}Search</button>`;
 
 /* ---------- shared view parts ---------- */
 const top=document.getElementById('top'),main=document.getElementById('main');
@@ -1614,7 +1613,7 @@ document.addEventListener('click',()=>skT(false));document.addEventListener('key
 main.addEventListener('click',e=>{if(!e.target.closest('#fcard')||e.metaKey||e.ctrlKey)return;e.preventDefault();history.pushState(null,'','#pref');render();const f=document.getElementById('f');if(f)f.focus()});
 /* ---------- more sheet ---------- */
 const more=document.createElement('div');more.className='more';more.hidden=true;more.innerHTML='<div><div class="objs">'+[['Tools','tool','#tools'],['CNE and guides','cap','#cne'],['Instruments','inst','#instruments'],['Reference book','book','',TOOLS[7].u],['EBL calculator','drop','#ebl'],['Heparin calculator','syr','#heparin'],['MH protocol','fire','#tool-mh'],['Leave planner','cal','',APPS[0].u],['Locker tracker','lock','',APPS[1].u]].map(ob).join('')+'</div></div>';document.body.appendChild(more);
-const mbt=document.getElementById('mbt');document.querySelector('.skb').after(mbt);const moT=o=>{more.hidden=!o;mbt.setAttribute('aria-expanded',o)};
+const mbt=document.getElementById('mbt');const moT=o=>{more.hidden=!o;mbt.setAttribute('aria-expanded',o)};
 mbt.onclick=()=>moT(more.hidden);more.onclick=e=>{if(e.target===more||e.target.closest('a'))moT(false)};
 window.addEventListener('hashchange',()=>moT(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')moT(false)});
 tabs.querySelector('.find2').onclick=openS;
