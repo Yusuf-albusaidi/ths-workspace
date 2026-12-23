@@ -913,6 +913,15 @@ footer{margin-top:36px;padding:0 16px 26px;text-align:center}.home-on footer{mar
 .by{display:inline-block;margin:0;padding:10px 22px;border-radius:99px;background:var(--card);box-shadow:var(--sha);color:var(--mute);font-size:14.5px}.by b{color:var(--ink);font-weight:700;white-space:nowrap}
 @media(max-width:979px){.tabs{grid-template-columns:1fr 1fr 60px 1.1fr 1fr 1fr;padding:0 5px}.tabs a,.tabs button{font-size:12px;white-space:nowrap}.tabs .find2{width:54px;height:54px;min-height:0}}
 @media(max-width:379px){.t3 .tl b{font-size:14.5px}.t3 .tl{padding:14px 10px}.tabs{padding:0 2px;left:8px;right:8px}.tabs a,.tabs button{font-size:11px}}
+/* quick bar: an even pill of five, with search as its own round button beside it */
+@media(max-width:979px){
+.tabs{grid-template-columns:1fr 1fr 1.12fr 1.05fr 1fr 62px;column-gap:0;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;left:10px;right:10px;inset-inline:10px}
+.tabs::before{content:"";position:absolute;z-index:-1;inset:0 70px 0 0;border-radius:26px;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 34px color-mix(in srgb,var(--deep) 26%,transparent)}
+.tabs #mbt{margin-right:8px}
+.tabs a:first-child{padding-left:6px}
+.tabs .find2{order:9;width:62px;height:62px;justify-self:end;box-shadow:0 12px 28px color-mix(in srgb,var(--deep) 30%,transparent)}
+}
+@media(min-width:600px) and (max-width:979px){.tabs{inset-inline:0;left:50%;right:auto;width:520px;transform:translateX(-50%)}}
 </style>
 <script>
 {
