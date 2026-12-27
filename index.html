@@ -923,7 +923,32 @@ footer{margin-top:36px;padding:0 16px 26px;text-align:center}.home-on footer{mar
 @media(max-width:374px){.tabs{padding:0 4px;left:8px;right:8px;inset-inline:8px}.tabs a,.tabs button,.tabs .find2{font-size:11px}}
 @media(max-width:350px){.tabs a,.tabs button,.tabs .find2{font-size:10px}.thead h1{font-size:33px}}
 @media(min-width:600px) and (max-width:979px){.tabs{inset-inline:0;left:50%;right:auto;width:520px;transform:translateX(-50%)}}
+/* heparin: one column, two choices, one answer */
+.hepw{max-width:620px;margin-inline:auto;display:grid;gap:16px}
+.hepw .cpanel{padding:24px}.hepw .cpanel h2{font-size:21px;margin:0 0 10px}.hepw .seg{margin:0 0 8px}
+.hepw .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:none;padding:0}.hepw .seg[data-n="ha"],.hepw #ha{grid-template-columns:1fr 1fr}
+.hepw .seg button{min-height:62px;padding:0 4px;border-radius:var(--rm);background:var(--page);color:var(--ink);font-size:18px;font-weight:700;white-space:nowrap}
+.hepw .seg button[aria-checked=true]{border-radius:var(--rm);background:var(--teal);color:#fff}
+:root[data-skin=night] .hepw .seg button[aria-checked=true]{background:var(--aqua);color:var(--deep)}
+.hepw .bigin{max-width:none;margin:0 0 8px}
+.hepw [hidden]{display:none!important}
+.htg{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--mute);font-size:15.5px;margin-bottom:2px}.htg b{color:var(--ink)}
+.htg button{flex:none;min-height:44px;padding:0 6px;border:0;background:none;color:var(--acc);font-weight:700;font-size:15.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hepw #hto{margin-top:0}
+.hepw .calcb{width:100%;min-height:62px;font-size:19px;justify-content:center}
+.hmsg{margin:0;color:light-dark(#b3261e,#ffb4ab);font-weight:600}.hmsg:not(:empty){margin-top:14px}
+#hres{display:grid;gap:12px}
+.hans{padding:26px 24px;border-radius:var(--rl);text-align:center;color:#fff;background:radial-gradient(120% 90% at 90% 0,color-mix(in oklab,var(--teal) 62%,var(--deep)),var(--deep) 65%)}
+:root[data-skin=night] .hans{background:#262b38}
+.hans p{margin:0;font-size:18px;line-height:1.45;color:#ffffffde}.hans p b{color:#fff;white-space:nowrap}
+.hans .big{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:4px 0 8px}.hans .big b{font:800 clamp(76px,20vw,104px)/1 Gabarito,Figtree,sans-serif;color:#fff}.hans .big span{font-size:30px;font-weight:700;color:var(--aqua)}
+.hnote{padding:18px 22px;border-radius:var(--rl);background:var(--card);box-shadow:var(--sha);color:var(--mute);font-size:15px;line-height:1.5}
+.hnote h3{font-size:16.5px;color:var(--ink);margin:0 0 6px}.hnote ul{margin:0;padding-left:20px;display:grid;gap:5px;list-style:disc}
+.hnote summary{min-height:44px;display:flex;align-items:center;margin-top:6px;color:var(--acc);font-weight:700;cursor:pointer}
+.hnote table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.hnote th,.hnote td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}.hnote th{border:0;font-weight:600}.hnote .on td{color:var(--ink);font-weight:700}
+@media(max-width:600px){.hepw .cpanel{padding:20px 16px}.hepw .seg{gap:6px}.hepw .seg button{font-size:16px}}
 </style>
+<style>.hepw .cpanel{gap:14px}.hepw .cpanel h2{margin:0}@media(max-width:979px){.sec:has(.hepw){padding-top:16px}}</style>
 <script>
 {
 
@@ -1283,23 +1308,18 @@ const V={
    </div>
    <p class="note">EBL = total weight − Σ (clean reference weight × number of sponges)</p>
   </aside><a class="mini" href="#ev" id="emini" hidden><span>EBL</span><b>—</b></a></div></section>`},
- heparin(){top.innerHTML=band([['tools','Tools'],[0,'Heparin']],'Heparin calculator','Heparinised saline: how much heparin to draw up and add to the sodium chloride 0.9% bag.');
-  return `<section class="sec"><div class="wrap calc">
+ heparin(){hep.a=0;hep.b=0;hep.t=10;top.innerHTML=band([['tools','Tools'],[0,'Heparin']],'Heparin calculator','For heparinised saline. Pick the ampoule and the bag, then press Calculate.');
+  return `<section class="sec"><div class="wrap hepw">
   <div class="cpanel">
-   <div class="step"><span>1</span><div><h2>Heparin ampoule strength</h2></div></div>${seg('ha',[[1000,'1,000 IU/mL'],[5000,'5,000 IU/mL']],hep.a)}
-   <div class="step"><span>2</span><div><h2>Sodium chloride 0.9% bag</h2></div></div>${seg('hb',[[50,'50 mL'],[100,'100 mL'],[500,'500 mL'],[0,'Other']],[50,100,500].includes(hep.b)?hep.b:0)}
-   <label class="bigin sm" id="hbo" ${[50,100,500].includes(hep.b)?'hidden':''}><input id="hbv" type="number" min="1" step="any" inputmode="decimal" value="${hep.b}" aria-label="Bag volume in mL"><span>mL</span></label>
-   <div class="step"><span>3</span><div><h2>Target strength</h2><p>Department standard is 10 IU/mL.</p></div></div>
-   <label class="bigin sm"><input id="ht" type="number" min="0.1" step="any" inputmode="decimal" value="${hep.t}" aria-label="Target IU per mL"><span>IU/mL</span></label>
+   <h2>Heparin ampoule</h2>${seg('ha',[[1000,'1,000 IU/mL'],[5000,'5,000 IU/mL']],null)}
+   <h2>Saline bag</h2>${seg('hb',[[50,'50 mL'],[100,'100 mL'],[500,'500 mL'],[0,'Other']],null)}
+   <label class="bigin sm" id="hbo" hidden><input id="hbv" type="number" min="1" step="any" inputmode="decimal" placeholder="Bag volume" aria-label="Bag volume in mL"><span>mL</span></label>
+   <div class="htg"><span>Strength: <b id="htv">10 IU/mL</b> <span id="hts">(standard)</span></span><button type="button" id="htc" aria-expanded="false" aria-controls="hto">Change</button></div>
+   <label class="bigin sm" id="hto" hidden><input id="ht" type="number" min="0.1" step="any" inputmode="decimal" value="10" aria-label="Strength in IU per mL"><span>IU/mL</span></label>
+   <button class="btn pri calcb" id="hcalc" type="button">Calculate</button>
+   <p class="hmsg" id="hmsg" role="alert"></p>
   </div>
-  <aside class="cres" aria-live="polite">
-   <small class="lbl">Draw up</small>
-   <div class="big"><b id="hv">—</b><span>mL</span></div>
-   <p class="say" id="hsay"></p>
-   <ol class="steps" id="hsteps"></ol>
-   <div class="qt"><h3>Quick table at <span id="hqt"></span> IU/mL</h3><table id="htab"></table></div>
-   <p class="note">Always have a second nurse check the dose before adding it to the bag.</p>
-  </aside><a class="mini" href="#hv" id="hmini" hidden><span>Draw up</span><b>—</b></a></div></section>`},
+  <div id="hres" aria-live="polite"></div></div></section>`},
  tool(k){const e=EMB[k];top.innerHTML='';
   return `<section class="embed"><iframe src="${e.f}" title="${esc(e.t)}" loading="eager" allowfullscreen></iframe><div class="ebar"><a class="eb" href="#tools" id="eback" aria-label="Back to tools">${ic('chev',18)}<span>Back</span></a><button class="eb" type="button" id="efs" aria-label="Full screen">${ic('ext',16)}</button></div></section>`},
 };
@@ -1534,17 +1554,27 @@ function initEbl(){
 /* ---------- heparin calculator ---------- */
 const hep=Object.assign({a:1000,b:50,t:10},ls.get('ths:hep',{}));
 function initHep(){
- const out=()=>{ls.set('ths:hep',hep);const t=hep.t>0?hep.t:0,b=hep.b>0?hep.b:0;const iu=t*b,ml=iu/hep.a;
-  document.getElementById('hv').textContent=t&&b?fmt(ml,2):'—';const hm=document.getElementById('hmini');hm.hidden=!(t&&b);hm.querySelector('b').textContent=fmt(ml,2)+' mL';
-  document.getElementById('hsay').innerHTML=t&&b?`of <b>${fmt(hep.a)} IU/mL</b> heparin (${fmt(iu)} IU), added to the <b>${fmt(b)} mL</b> bag of sodium chloride 0.9%, gives about <b>${fmt(t)} IU/mL</b>.`:'Enter the bag volume and target strength.';
-  document.getElementById('hsteps').innerHTML=t&&b?`<li><span>Heparin needed</span><b>${fmt(t)} IU/mL × ${fmt(b)} mL = ${fmt(iu)} IU</b></li><li><span>Volume to draw up</span><b>${fmt(iu)} IU ÷ ${fmt(hep.a)} IU/mL = ${fmt(ml,2)} mL</b></li>`:'';
-  document.getElementById('hqt').textContent=fmt(t);
-  document.getElementById('htab').innerHTML=`<tr><th>Bag</th><th>1,000 IU/mL amp</th><th>5,000 IU/mL amp</th></tr>`+[50,100,250,500,1000].map(v=>`<tr${v===b?' class="on"':''}><td>${fmt(v)} mL</td><td>${fmt(t*v/1000,2)} mL</td><td>${fmt(t*v/5000,2)} mL</td></tr>`).join('')};
- onSeg('ha',v=>{hep.a=+v;out()});
- onSeg('hb',v=>{const o=document.getElementById('hbo');if(+v){hep.b=+v;o.hidden=true}else{o.hidden=false;document.getElementById('hbv').focus();hep.b=parseFloat(document.getElementById('hbv').value)||0}out()});
- document.getElementById('hbv').addEventListener('input',e=>{hep.b=parseFloat(e.target.value)||0;out()});
- document.getElementById('ht').addEventListener('input',e=>{hep.t=parseFloat(e.target.value)||0;out()});
- out();
+ const $=k=>document.getElementById(k),res=$('hres'),msg=$('hmsg');
+ /* no trailing zeros on doses: 5 mL, never 5.00 mL */
+ const n=(x,d=2)=>(+x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}),vol=x=>n(x,x<.1?3:2);
+ const reset=()=>{res.innerHTML='';msg.textContent=''};
+ onSeg('ha',v=>{hep.a=+v;reset()});
+ onSeg('hb',v=>{const o=$('hbo');o.hidden=!!+v;hep.b=+v||parseFloat($('hbv').value)||0;if(!+v)$('hbv').focus();reset()});
+ $('hbv').addEventListener('input',e=>{hep.b=parseFloat(e.target.value)||0;reset()});
+ $('htc').onclick=()=>{const o=$('hto');o.hidden=!o.hidden;$('htc').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){$('ht').focus();$('ht').select()}};
+ $('ht').addEventListener('input',e=>{hep.t=parseFloat(e.target.value)||0;$('htv').textContent=hep.t>0?n(hep.t,3)+' IU/mL':'not set';$('hts').hidden=hep.t!==10;reset()});
+ const go=()=>{reset();const {a,b,t}=hep;
+  if(!a)return msg.textContent='Choose the heparin ampoule first.';
+  if(!(b>0))return msg.textContent='Choose the saline bag first.';
+  if(!(t>0))return msg.textContent='Enter the strength in IU/mL.';
+  const iu=t*b,ml=iu/a;
+  if(ml<.01)return msg.textContent='The answer is too small to draw up. Check the bag volume and the strength.';
+  if(ml>b)return msg.textContent='The answer is more than the bag itself. Check the bag volume and the strength.';
+  res.innerHTML=`<div class="hans"><p>Draw up</p><div class="big"><b id="hv">${vol(ml)}</b><span>mL</span></div><p>of heparin <b>${n(a)} IU/mL</b> and add it to the <b>${n(b)} mL</b> bag.</p></div>
+  <div class="hnote"><h3>Note</h3><ul><li>Have a second nurse check the dose before you add it.</li><li>${t===10?'The strength is 10 IU/mL, the department standard.':`The strength is ${n(t,3)} IU/mL. The department standard is 10 IU/mL.`}</li><li>How it was worked out: ${n(t,3)} IU/mL × ${n(b)} mL = ${n(iu)} IU, then ${n(iu)} IU ÷ ${n(a)} IU/mL = ${vol(ml)} mL.</li></ul>
+  <details><summary>Reference table for ${n(t,3)} IU/mL</summary><table><tr><th>Bag</th><th>1,000 IU/mL</th><th>5,000 IU/mL</th></tr>${[50,100,250,500,1000].map(v=>`<tr${v===b?' class="on"':''}><td>${n(v)} mL</td><td>${vol(t*v/1000)} mL</td><td>${vol(t*v/5000)} mL</td></tr>`).join('')}</table></details></div>`;
+  const y=res.getBoundingClientRect();if(y.bottom>innerHeight-100||y.top<0)window.scrollTo({top:scrollY+y.top-Math.max(16,(innerHeight-100-res.firstElementChild.offsetHeight)/3),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ $('hcalc').onclick=go;main.querySelector('.hepw .cpanel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur();go()}});
 }
 
 /* ---------- router ---------- */
