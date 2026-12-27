@@ -949,6 +949,14 @@ footer{margin-top:36px;padding:0 16px 26px;text-align:center}.home-on footer{mar
 @media(max-width:600px){.hepw .cpanel{padding:20px 16px}.hepw .seg{gap:6px}.hepw .seg button{font-size:16px}}
 </style>
 <style>.hepw .cpanel{gap:14px}.hepw .cpanel h2{margin:0}@media(max-width:979px){.sec:has(.hepw){padding-top:16px}}</style>
+<style>
+.hepw .cpanel{position:relative}.hepw .gear{position:absolute;top:14px;right:14px}.hepw .cpanel>h2:first-of-type{min-height:44px;display:flex;align-items:center;padding-right:60px;margin-bottom:0}
+.hepw .calcb{margin-top:6px}
+.hodd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--rm);background:light-dark(#ffecc2,#4a3509);color:light-dark(#4d3300,#ffe2a3);font-size:15.5px;line-height:1.35}
+.hodd button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:var(--rs);background:light-dark(#4d3300,#ffe2a3);color:light-dark(#fff,#3a2800);font-weight:700;cursor:pointer}
+.hans .hw{margin-top:14px;padding:10px 14px;border-radius:var(--rs);background:#ffe2a3;color:#3a2800;font-size:15.5px;font-weight:700}
+#hset .pvc{text-align:left}#hset p{color:var(--mute);line-height:1.45}#hset .bigin{margin:14px 0}#hset .hcan{width:100%;justify-content:center;min-height:50px;margin-top:8px}
+</style>
 <script>
 {
 
@@ -1311,15 +1319,18 @@ const V={
  heparin(){hep.a=0;hep.b=0;hep.t=10;top.innerHTML=band([['tools','Tools'],[0,'Heparin']],'Heparin calculator','For heparinised saline. Pick the ampoule and the bag, then press Calculate.');
   return `<section class="sec"><div class="wrap hepw">
   <div class="cpanel">
+   <button class="gear" id="hgear" type="button" aria-label="Strength settings" title="Strength settings">${ic('gear',22)}</button>
    <h2>Heparin ampoule</h2>${seg('ha',[[1000,'1,000 IU/mL'],[5000,'5,000 IU/mL']],null)}
    <h2>Saline bag</h2>${seg('hb',[[50,'50 mL'],[100,'100 mL'],[500,'500 mL'],[0,'Other']],null)}
    <label class="bigin sm" id="hbo" hidden><input id="hbv" type="number" min="1" step="any" inputmode="decimal" placeholder="Bag volume" aria-label="Bag volume in mL"><span>mL</span></label>
-   <div class="htg"><span>Strength: <b id="htv">10 IU/mL</b> <span id="hts">(standard)</span></span><button type="button" id="htc" aria-expanded="false" aria-controls="hto">Change</button></div>
-   <label class="bigin sm" id="hto" hidden><input id="ht" type="number" min="0.1" step="any" inputmode="decimal" value="10" aria-label="Strength in IU per mL"><span>IU/mL</span></label>
+   <div class="hodd" id="hodd" role="status" hidden><span>Strength is set to <b id="htv"></b>, not the standard 10 IU/mL.</span><button type="button" id="hstd">Back to 10</button></div>
    <button class="btn pri calcb" id="hcalc" type="button">Calculate</button>
    <p class="hmsg" id="hmsg" role="alert"></p>
   </div>
-  <div id="hres" aria-live="polite"></div></div></section>`},
+  <div id="hres" aria-live="polite"></div>
+  <div class="pv" id="hset" hidden role="dialog" aria-modal="true" aria-labelledby="hseth"><div class="pvc"><button type="button" class="pvx" id="hsx" aria-label="Close without saving">${ic('x',20)}</button><h3 id="hseth">Heparin strength</h3><p>The department standard is <b>10 IU/mL</b>. Change it only if the surgeon or anaesthetist asks for another strength.</p>
+   <label class="bigin sm"><input id="ht" type="number" min="0.1" step="any" inputmode="decimal" aria-label="Strength in IU per mL"><span>IU/mL</span></label><p class="hmsg" id="hserr" role="alert"></p>
+   <button class="btn pri calcb" id="hsave" type="button">Save strength</button><button class="btn hcan" id="hcan" type="button">Cancel</button></div></div></div></section>`},
  tool(k){const e=EMB[k];top.innerHTML='';
   return `<section class="embed"><iframe src="${e.f}" title="${esc(e.t)}" loading="eager" allowfullscreen></iframe><div class="ebar"><a class="eb" href="#tools" id="eback" aria-label="Back to tools">${ic('chev',18)}<span>Back</span></a><button class="eb" type="button" id="efs" aria-label="Full screen">${ic('ext',16)}</button></div></section>`},
 };
@@ -1561,8 +1572,12 @@ function initHep(){
  onSeg('ha',v=>{hep.a=+v;reset()});
  onSeg('hb',v=>{const o=$('hbo');o.hidden=!!+v;hep.b=+v||parseFloat($('hbv').value)||0;if(!+v)$('hbv').focus();reset()});
  $('hbv').addEventListener('input',e=>{hep.b=parseFloat(e.target.value)||0;reset()});
- $('htc').onclick=()=>{const o=$('hto');o.hidden=!o.hidden;$('htc').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){$('ht').focus();$('ht').select()}};
- $('ht').addEventListener('input',e=>{hep.t=parseFloat(e.target.value)||0;$('htv').textContent=hep.t>0?n(hep.t,3)+' IU/mL':'not set';$('hts').hidden=hep.t!==10;reset()});
+ /* strength lives behind the gear: nothing changes until Save is pressed, and it returns to 10 each time the page opens */
+ const box=$('hset'),setT=v=>{hep.t=v;$('hodd').hidden=v===10;$('htv').textContent=n(v,3)+' IU/mL';reset()},shut=()=>{box.hidden=true;$('hgear').focus()};
+ $('hgear').onclick=()=>{$('ht').value=hep.t;$('hserr').textContent='';box.hidden=false;$('hsx').focus()};
+ $('hsx').onclick=$('hcan').onclick=shut;box.onclick=e=>{if(e.target===box)shut()};box.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();shut()}};
+ $('hsave').onclick=()=>{const v=parseFloat($('ht').value);if(!(v>0)){$('hserr').textContent='Enter a strength above 0.';return}setT(v);shut()};
+ $('hstd').onclick=()=>setT(10);
  const go=()=>{reset();const {a,b,t}=hep;
   if(!a)return msg.textContent='Choose the heparin ampoule first.';
   if(!(b>0))return msg.textContent='Choose the saline bag first.';
@@ -1570,7 +1585,7 @@ function initHep(){
   const iu=t*b,ml=iu/a;
   if(ml<.01)return msg.textContent='The answer is too small to draw up. Check the bag volume and the strength.';
   if(ml>b)return msg.textContent='The answer is more than the bag itself. Check the bag volume and the strength.';
-  res.innerHTML=`<div class="hans"><p>Draw up</p><div class="big"><b id="hv">${vol(ml)}</b><span>mL</span></div><p>of heparin <b>${n(a)} IU/mL</b> and add it to the <b>${n(b)} mL</b> bag.</p></div>
+  res.innerHTML=`<div class="hans"><p>Draw up</p><div class="big"><b id="hv">${vol(ml)}</b><span>mL</span></div><p>of heparin <b>${n(a)} IU/mL</b> and add it to the <b>${n(b)} mL</b> bag.</p>${t===10?'':`<p class="hw">Not the standard: this makes ${n(t,3)} IU/mL, the standard is 10.</p>`}</div>
   <div class="hnote"><h3>Note</h3><ul><li>Have a second nurse check the dose before you add it.</li><li>${t===10?'The strength is 10 IU/mL, the department standard.':`The strength is ${n(t,3)} IU/mL. The department standard is 10 IU/mL.`}</li><li>How it was worked out: ${n(t,3)} IU/mL × ${n(b)} mL = ${n(iu)} IU, then ${n(iu)} IU ÷ ${n(a)} IU/mL = ${vol(ml)} mL.</li></ul>
   <details><summary>Reference table for ${n(t,3)} IU/mL</summary><table><tr><th>Bag</th><th>1,000 IU/mL</th><th>5,000 IU/mL</th></tr>${[50,100,250,500,1000].map(v=>`<tr${v===b?' class="on"':''}><td>${n(v)} mL</td><td>${vol(t*v/1000)} mL</td><td>${vol(t*v/5000)} mL</td></tr>`).join('')}</table></details></div>`;
   const y=res.getBoundingClientRect();if(y.bottom>innerHeight-100||y.top<0)window.scrollTo({top:scrollY+y.top-Math.max(16,(innerHeight-100-res.firstElementChild.offsetHeight)/3),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
